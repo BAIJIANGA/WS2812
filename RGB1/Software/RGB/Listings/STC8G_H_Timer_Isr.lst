@@ -1,0 +1,176 @@
+C51 COMPILER V9.60.7.0   STC8G_H_TIMER_ISR                                                 01/21/2025 23:50:05 PAGE 1   
+
+
+C51 COMPILER V9.60.7.0, COMPILATION OF MODULE STC8G_H_TIMER_ISR
+OBJECT MODULE PLACED IN .\Objects\STC8G_H_Timer_Isr.obj
+COMPILER INVOKED BY: C:\Keil_v5\C51\BIN\C51.EXE STC8GLIB\STC8G_H_Timer_Isr.c LARGE OPTIMIZE(8,SPEED) BROWSE INCDIR(C:\Ke
+                    -il_v5\C51\INC\STC;.\STC8GLIB;.\USER\BSP;.\USER\Hardware) DEBUG OBJECTEXTEND PRINT(.\Listings\STC8G_H_Timer_Isr.lst) OBJE
+                    -CT(.\Objects\STC8G_H_Timer_Isr.obj)
+
+line level    source
+
+   1          /*---------------------------------------------------------------------*/
+   2          /* --- STC MCU Limited ------------------------------------------------*/
+   3          /* --- STC 1T Series MCU Demo Programme -------------------------------*/
+   4          /* --- Mobile: (86)13922805190 ----------------------------------------*/
+   5          /* --- Fax: 86-0513-55012956,55012947,55012969 ------------------------*/
+   6          /* --- Tel: 86-0513-55012928,55012929,55012966 ------------------------*/
+   7          /* --- Web: www.STCAI.com ---------------------------------------------*/
+   8          /* --- BBS: www.STCAIMCU.com  -----------------------------------------*/
+   9          /* --- QQ:  800003751 -------------------------------------------------*/
+  10          /* 如果要在程序中使用此代码,请在程序中注明使用了STC的资料及程序            */
+  11          /*---------------------------------------------------------------------*/
+  12          
+  13          #include        "STC8G_H_Timer.h"
+  14          
+  15          u32 kkk = 0x0000FF;
+  16          //========================================================================
+  17          // 函数: Timer0_ISR_Handler
+  18          // 描述: Timer0中断函数.
+  19          // 参数: none.
+  20          // 返回: none.
+  21          // 版本: V1.0, 2020-09-23
+  22          //========================================================================
+  23          void Timer0_ISR_Handler (void) interrupt TMR0_VECTOR            //进中断时已经清除标志
+  24          {
+  25   1              // TODO: 在此处添加用户代码
+  26   1      //   P54 = ~P54;
+  27   1       static u8 jishu = 0; //控制持续时间
+  28   1       static u8 zhuangtai= 0;//是否完成一次电平 0:空闲 1:忙碌
+  29   1       //static u8 led_inde = 0;
+  30   1       static u8 a = 0;
+  31   1       static u8 flag = 5;
+  32   1              if(!zhuangtai)
+  33   1              {
+  34   2                      zhuangtai = 1;
+  35   2                      jishu = 0;
+  36   2                      if((kkk&(0x01<<a)) == 0)
+  37   2                      {
+  38   3                              flag = 0; //写0
+  39   3                      }
+  40   2                      else
+  41   2                      {
+  42   3                              flag = 1; //写1
+  43   3                      }
+  44   2                      if(a++ >= 24)
+  45   2                      {
+  46   3                              a = 0;
+  47   3               //   EA = 0;
+  48   3                      }
+  49   2              }
+  50   1      
+  51   1              if(zhuangtai)
+  52   1              {
+  53   2                      switch(flag)
+C51 COMPILER V9.60.7.0   STC8G_H_TIMER_ISR                                                 01/21/2025 23:50:05 PAGE 2   
+
+  54   2                      {
+  55   3                              case 0 : 
+  56   3                                      if(!jishu)//
+  57   3                                              {
+  58   4                                                      jishu++;
+  59   4                                                      P54 = 1;
+  60   4                                              }
+  61   3                                      else if(jishu < 2)
+  62   3                                              {
+  63   4                                                      jishu++;
+  64   4                                                      P54 = 0;
+  65   4                                              }
+  66   3                                      else 
+  67   3                                              {
+  68   4                                                      jishu = 0;
+  69   4                                                      flag = 5;
+  70   4                                                      zhuangtai = 0;
+  71   4                                              }
+  72   3                                      break;
+  73   3                              case 1 :
+  74   3                                              if(jishu < 2)
+  75   3                                              {
+  76   4                                                      jishu++;
+  77   4                                                      P54 = 1;
+  78   4                                              }
+  79   3                                      else if(jishu < 3)
+  80   3                                              {
+  81   4                                                      jishu++;
+  82   4                                                      P54 = 0;
+  83   4                                              }
+  84   3                                      else 
+  85   3                                              {
+  86   4                                                      jishu = 0;
+  87   4                                                      flag = 5;
+  88   4                                                      zhuangtai = 0;
+  89   4                                              }
+  90   3                                      break;
+  91   3                              default : break;
+  92   3                      }
+  93   2              }
+  94   1      }
+  95          
+  96          //========================================================================
+  97          // 函数: Timer1_ISR_Handler
+  98          // 描述: Timer1中断函数.
+  99          // 参数: none.
+ 100          // 返回: none.
+ 101          // 版本: V1.0, 2020-09-23
+ 102          //========================================================================
+ 103          void Timer1_ISR_Handler (void) interrupt TMR1_VECTOR            //进中断时已经清除标志
+ 104          {
+ 105   1              // TODO: 在此处添加用户代码
+ 106   1      //      P66 = ~P66;
+ 107   1      
+ 108   1      }
+ 109          
+ 110          //========================================================================
+ 111          // 函数: Timer2_ISR_Handler
+ 112          // 描述: Timer2中断函数.
+ 113          // 参数: none.
+ 114          // 返回: none.
+ 115          // 版本: V1.0, 2020-09-23
+C51 COMPILER V9.60.7.0   STC8G_H_TIMER_ISR                                                 01/21/2025 23:50:05 PAGE 3   
+
+ 116          //========================================================================
+ 117          void Timer2_ISR_Handler (void) interrupt TMR2_VECTOR            //进中断时已经清除标志
+ 118          {
+ 119   1              // TODO: 在此处添加用户代码
+ 120   1              P65 = ~P65;
+ 121   1      }
+ 122          
+ 123          //========================================================================
+ 124          // 函数: Timer3_ISR_Handler
+ 125          // 描述: Timer3中断函数.
+ 126          // 参数: none.
+ 127          // 返回: none.
+ 128          // 版本: V1.0, 2020-09-23
+ 129          //========================================================================
+ 130          void Timer3_ISR_Handler (void) interrupt TMR3_VECTOR            //进中断时已经清除标志
+ 131          {
+ 132   1              // TODO: 在此处添加用户代码
+ 133   1              P64 = ~P64;
+ 134   1      }
+ 135          
+ 136          //========================================================================
+ 137          // 函数: Timer4_ISR_Handler
+ 138          // 描述: Timer4中断函数.
+ 139          // 参数: none.
+ 140          // 返回: none.
+ 141          // 版本: V1.0, 2020-09-23
+ 142          //========================================================================
+ 143          void Timer4_ISR_Handler (void) interrupt TMR4_VECTOR            //进中断时已经清除标志
+ 144          {
+ 145   1              // TODO: 在此处添加用户代码
+ 146   1              P63 = ~P63;
+ 147   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    248    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =      8    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

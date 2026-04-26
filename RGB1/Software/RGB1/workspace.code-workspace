@@ -1,0 +1,11 @@
+{
+	"folders": [],
+	"settings": {
+		"files.associations": {
+			"config.h": "c",
+			"intrins.h": "c",
+			"INTRINS.H": "cpp",
+			"stc8g_h_delay.h": "c"
+		}
+	}
+}

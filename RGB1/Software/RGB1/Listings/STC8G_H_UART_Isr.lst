@@ -1,0 +1,192 @@
+C51 COMPILER V9.60.7.0   STC8G_H_UART_ISR                                                  01/23/2025 14:14:12 PAGE 1   
+
+
+C51 COMPILER V9.60.7.0, COMPILATION OF MODULE STC8G_H_UART_ISR
+OBJECT MODULE PLACED IN .\Objects\STC8G_H_UART_Isr.obj
+COMPILER INVOKED BY: C:\Keil_v5\C51\BIN\C51.EXE STC8GLIB\STC8G_H_UART_Isr.c OPTIMIZE(8,SPEED) BROWSE INCDIR(.\STC8GLIB;.
+                    -\USER\BSP;.\USER\Hardware;C:\Keil_v5\C51\INC) DEBUG OBJECTEXTEND PRINT(.\Listings\STC8G_H_UART_Isr.lst) OBJECT(.\Objects
+                    -\STC8G_H_UART_Isr.obj)
+
+line level    source
+
+   1          /*---------------------------------------------------------------------*/
+   2          /* --- STC MCU Limited ------------------------------------------------*/
+   3          /* --- STC 1T Series MCU Demo Programme -------------------------------*/
+   4          /* --- Mobile: (86)13922805190 ----------------------------------------*/
+   5          /* --- Fax: 86-0513-55012956,55012947,55012969 ------------------------*/
+   6          /* --- Tel: 86-0513-55012928,55012929,55012966 ------------------------*/
+   7          /* --- Web: www.STCAI.com ---------------------------------------------*/
+   8          /* --- BBS: www.STCAIMCU.com  -----------------------------------------*/
+   9          /* --- QQ:  800003751 -------------------------------------------------*/
+  10          /* 如果要在程序中使用此代码,请在程序中注明使用了STC的资料及程序            */
+  11          /*---------------------------------------------------------------------*/
+  12          
+  13          #include "STC8G_H_UART.h"
+  14          #include "USER_BSP.h"
+  15          //========================================================================
+  16          // 函数: UART1_ISR_Handler
+  17          // 描述: UART1中断函数.
+  18          // 参数: none.
+  19          // 返回: none.
+  20          // 版本: V1.0, 2020-09-23
+  21          //========================================================================
+  22          #ifdef UART1
+  23          void UART1_ISR_Handler (void) interrupt UART1_VECTOR
+  24          {
+  25   1              if(RI)
+  26   1              {
+  27   2                      RI = 0;
+  28   2              correspondence_decode(SBUF);
+  29   2      //        if(COM1.RX_Cnt >= COM_RX1_Lenth)      COM1.RX_Cnt = 0;
+  30   2      //        RX1_Buffer[COM1.RX_Cnt++] = SBUF;
+  31   2      //        COM1.RX_TimeOut = TimeOutSet1;
+  32   2      //        SBUF = RX1_Buffer[COM1.RX_Cnt-1];
+  33   2              }
+  34   1      
+  35   1              if(TI)
+  36   1              {
+  37   2                      TI = 0;
+  38   2                      
+  39   2              #if(UART_QUEUE_MODE == 1)   //判断是否使用队列模式
+                              if(COM1.TX_send != COM1.TX_write)
+                              {
+                                      SBUF = TX1_Buffer[COM1.TX_send];
+                                      if(++COM1.TX_send >= COM_TX1_Lenth)             COM1.TX_send = 0;
+                              }
+                              else    COM1.B_TX_busy = 0;
+                      #else
+  47   2              COM1.B_TX_busy = 0;     //使用阻塞方式发送直接清除繁忙标志
+  48   2              #endif
+  49   2              }
+  50   1      }
+  51          #endif
+  52          
+  53          //========================================================================
+C51 COMPILER V9.60.7.0   STC8G_H_UART_ISR                                                  01/23/2025 14:14:12 PAGE 2   
+
+  54          // 函数: UART2_ISR_Handler
+  55          // 描述: UART2中断函数.
+  56          // 参数: none.
+  57          // 返回: none.
+  58          // 版本: V1.0, 2020-09-23
+  59          //========================================================================
+  60          #ifdef UART2
+  61          void UART2_ISR_Handler (void) interrupt UART2_VECTOR
+  62          {
+  63   1              if(RI2)
+  64   1              {
+  65   2                      CLR_RI2();
+  66   2      
+  67   2                      
+  68   2              if(COM2.RX_Cnt >= COM_RX2_Lenth)        COM2.RX_Cnt = 0;
+  69   2              RX2_Buffer[COM2.RX_Cnt++] = S2BUF;
+  70   2              COM2.RX_TimeOut = TimeOutSet2;
+  71   2              }
+  72   1      
+  73   1              if(TI2)
+  74   1              {
+  75   2                      CLR_TI2();
+  76   2                      
+  77   2              #if(UART_QUEUE_MODE == 1)   //判断是否使用队列模式
+                              if(COM2.TX_send != COM2.TX_write)
+                              {
+                                      S2BUF = TX2_Buffer[COM2.TX_send];
+                                      if(++COM2.TX_send >= COM_TX2_Lenth)             COM2.TX_send = 0;
+                              }
+                              else    COM2.B_TX_busy = 0;
+                      #else
+  85   2              COM2.B_TX_busy = 0;     //使用阻塞方式发送直接清除繁忙标志
+  86   2              #endif
+  87   2              }
+  88   1      }
+  89          #endif
+  90          
+  91          //========================================================================
+  92          // 函数: UART3_ISR_Handler
+  93          // 描述: UART3中断函数.
+  94          // 参数: none.
+  95          // 返回: none.
+  96          // 版本: V1.0, 2020-09-23
+  97          //========================================================================
+  98          #ifdef UART3
+  99          void UART3_ISR_Handler (void) interrupt UART3_VECTOR
+ 100          {
+ 101   1              if(RI3)
+ 102   1              {
+ 103   2                      CLR_RI3();
+ 104   2      
+ 105   2              if(COM3.RX_Cnt >= COM_RX3_Lenth)        COM3.RX_Cnt = 0;
+ 106   2              RX3_Buffer[COM3.RX_Cnt++] = S3BUF;
+ 107   2              COM3.RX_TimeOut = TimeOutSet3;
+ 108   2              }
+ 109   1      
+ 110   1              if(TI3)
+ 111   1              {
+ 112   2                      CLR_TI3();
+ 113   2                      
+ 114   2              #if(UART_QUEUE_MODE == 1)   //判断是否使用队列模式
+                              if(COM3.TX_send != COM3.TX_write)
+C51 COMPILER V9.60.7.0   STC8G_H_UART_ISR                                                  01/23/2025 14:14:12 PAGE 3   
+
+                              {
+                                      S3BUF = TX3_Buffer[COM3.TX_send];
+                                      if(++COM3.TX_send >= COM_TX3_Lenth)             COM3.TX_send = 0;
+                              }
+                              else    COM3.B_TX_busy = 0;
+                      #else
+ 122   2              COM3.B_TX_busy = 0;     //使用阻塞方式发送直接清除繁忙标志
+ 123   2              #endif
+ 124   2              }
+ 125   1      }
+ 126          #endif
+ 127          
+ 128          //========================================================================
+ 129          // 函数: UART4_ISR_Handler
+ 130          // 描述: UART4中断函数.
+ 131          // 参数: none.
+ 132          // 返回: none.
+ 133          // 版本: V1.0, 2020-09-23
+ 134          //========================================================================
+ 135          #ifdef UART4
+ 136          void UART4_ISR_Handler (void) interrupt UART4_VECTOR
+ 137          {
+ 138   1              if(RI4)
+ 139   1              {
+ 140   2                      CLR_RI4();
+ 141   2      
+ 142   2              if(COM4.RX_Cnt >= COM_RX4_Lenth)        COM4.RX_Cnt = 0;
+ 143   2              RX4_Buffer[COM4.RX_Cnt++] = S4BUF;
+ 144   2              COM4.RX_TimeOut = TimeOutSet4;
+ 145   2              }
+ 146   1      
+ 147   1              if(TI4)
+ 148   1              {
+ 149   2                      CLR_TI4();
+ 150   2                      
+ 151   2              #if(UART_QUEUE_MODE == 1)   //判断是否使用队列模式
+                              if(COM4.TX_send != COM4.TX_write)
+                              {
+                                      S4BUF = TX4_Buffer[COM4.TX_send];
+                                      if(++COM4.TX_send >= COM_TX4_Lenth)             COM4.TX_send = 0;
+                              }
+                              else    COM4.B_TX_busy = 0;
+                      #else
+ 159   2              COM4.B_TX_busy = 0;     //使用阻塞方式发送直接清除繁忙标志
+ 160   2              #endif
+ 161   2              }
+ 162   1      }
+ 163          #endif
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    293    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

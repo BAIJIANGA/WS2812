@@ -1,0 +1,10 @@
+{
+    "files.associations": {
+        "config.h": "c",
+        "intrins.h": "c",
+        "INTRINS.H": "cpp",
+        "stc8g_h_delay.h": "c",
+        "user_bsp.h": "c",
+        "ws2812.h": "c"
+    }
+}

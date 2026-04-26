@@ -1,0 +1,1 @@
+"main.c" LARGE OPTIMIZE (8,SPEED) BROWSE INCDIR(C:\Keil_v5\C51\INC\STC;.\STC8GLIB;.\USER\BSP;.\USER\Hardware) DEBUG OBJECTEXTEND PRINT(.\Listings\main.lst) OBJECT(.\Objects\main.obj)

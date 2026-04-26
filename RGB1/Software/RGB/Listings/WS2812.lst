@@ -1,0 +1,121 @@
+C51 COMPILER V9.60.7.0   WS2812                                                            01/22/2025 14:13:02 PAGE 1   
+
+
+C51 COMPILER V9.60.7.0, COMPILATION OF MODULE WS2812
+OBJECT MODULE PLACED IN .\Objects\WS2812.obj
+COMPILER INVOKED BY: C:\Keil_v5\C51\BIN\C51.EXE USER\BSP\WS2812.c LARGE OPTIMIZE(8,SPEED) BROWSE INCDIR(C:\Keil_v5\C51\I
+                    -NC\STC;.\STC8GLIB;.\USER\BSP;.\USER\Hardware) DEBUG OBJECTEXTEND PRINT(.\Listings\WS2812.lst) OBJECT(.\Objects\WS2812.ob
+                    -j)
+
+line level    source
+
+   1          //#include "USER_BSP.h"
+   2          //#include      "STC8G_H_GPIO.h"
+   3          //#include "STC8G_H_UART.h"
+   4          //#include      "STC8G_H_NVIC.h"
+   5          //#include      "STC8G_H_SPI.h"
+   6          //#include      "STC8G_H_Delay.h"
+   7          //Ws2812bCache_TypeDef code Ws2812_RGB_Black = {0,0,0};
+   8          //Ws2812bCache_TypeDef code Ws2812_RGB_White = {255,255,255};
+   9          //Ws2812bCache_TypeDef code Ws2812_RGB_Red = {255,0,0};
+  10          //Ws2812bCache_TypeDef code Ws2812_RGB_Green = {0,255,0};
+  11          //Ws2812bCache_TypeDef code Ws2812_RGB_Blue = {0,0,255};
+  12          
+  13          //u8 RGB_NOW = 6;
+  14          ////Ä¬ÈÏ×î´ó50
+  15          //Ws2812bCache_TypeDef gWs2812bDat1[3*50] = {
+  16          ////R    G      B
+  17          //100, 0, 0,    //0
+  18          //0, 100, 0,    //0
+  19          //0, 0, 100,    //0
+  20          //100, 0, 0,    //0
+  21          //0, 100, 0,    //0
+  22          //0, 0, 100,    //0
+  23          //};
+  24          
+  25          
+  26          
+  27          //void WS2812_Init()
+  28          //{
+  29          //      GPIO_InitTypeDef gpio_handler;
+  30          ////    COMx_InitDefine uart_handler;
+  31          
+  32          //      gpio_handler.Mode = GPIO_OUT_PP;
+  33          //      gpio_handler.Pin = GPIO_Pin_4;
+  34          
+  35          //      GPIO_Inilize(GPIO_P5,&gpio_handler);
+  36          //    
+  37          //    gpio_handler.Pin = GPIO_Pin_2;
+  38          
+  39          //      GPIO_Inilize(GPIO_P3,&gpio_handler);
+  40          //}
+  41          
+  42          
+  43          //void WS2812_UpData_RGB(u8 num,Ws2812bCache_TypeDef Color)
+  44          //{
+  45          //    gWs2812bDat1[num].R = Color.R;
+  46          //      gWs2812bDat1[num].G = Color.G;
+  47          //      gWs2812bDat1[num].B = Color.B;
+  48          //}
+  49          
+  50          //void WS2812_Show_RGB()
+  51          //{
+  52          //      u8 b = 0;
+  53          //      u8 a = 0;
+C51 COMPILER V9.60.7.0   WS2812                                                            01/22/2025 14:13:02 PAGE 2   
+
+  54          ////    P54 = 0;
+  55          ////    delay_ms(1);
+  56          //      for(b = 0;b < RGB_NOW;b++)
+  57          //      {
+  58          //              
+  59          //        for(a = 0;a<8;a++)
+  60          //        {
+  61          //            if((gWs2812bDat1[b].G&(0x01<<a)) == 0)
+  62          //            {
+  63          //                zero();
+  64          //            }
+  65          //            else
+  66          //            {
+  67          //                one();
+  68          //            }
+  69          //        }
+  70          //        for(a = 0;a<8;a++)
+  71          //        {
+  72          //            if((gWs2812bDat1[b].R&(0x01<<a)) == 0)
+  73          //            {
+  74          //                zero();
+  75          //            }
+  76          //            else
+  77          //            {
+  78          //                one();
+  79          //            }
+  80          //        }
+  81          //        
+  82          //        for(a = 0;a<8;a++)
+  83          //        {
+  84          //            if((gWs2812bDat1[b].B&(0x01<<a)) == 0)
+  85          //            {
+  86          //                zero();
+  87          //            }
+  88          //            else
+  89          //            {
+  90          //                one();
+  91          //            }
+  92          //        }     
+  93          //    }
+  94          //}
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =   ----    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

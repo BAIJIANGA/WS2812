@@ -1,0 +1,1 @@
+"USER\BSP\Debug.c" OPTIMIZE (8,SPEED) BROWSE INCDIR(.\STC8GLIB;.\USER\BSP;.\USER\Hardware;C:\Keil_v5\C51\INC) DEBUG OBJECTEXTEND PRINT(.\Listings\Debug.lst) OBJECT(.\Objects\Debug.obj)

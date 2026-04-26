@@ -1,0 +1,110 @@
+{
+    "configurations": [
+        {
+            "name": "Target 1",
+            "includePath": [
+                "c:\\Users\\BaiJiang\\Desktop\\RGB1\\Software\\RGB1\\STC8GLIB",
+                "c:\\Users\\BaiJiang\\Desktop\\RGB1\\Software\\RGB1\\USER\\BSP",
+                "c:\\Users\\BaiJiang\\Desktop\\RGB1\\Software\\RGB1\\USER\\Hardware",
+                "C:\\Keil_v5\\C51\\INC",
+                "c:\\Users\\BaiJiang\\Desktop\\RGB1\\Software\\RGB1"
+            ],
+            "defines": [
+                "__C51__",
+                "__VSCODE_C51__",
+                "reentrant=",
+                "compact=",
+                "small=",
+                "large=",
+                "data=",
+                "idata=",
+                "pdata=",
+                "bdata=",
+                "xdata=",
+                "code=",
+                "bit=char",
+                "sbit=char",
+                "sfr=char",
+                "sfr16=int",
+                "sfr32=int",
+                "interrupt=",
+                "using=",
+                "_at_=",
+                "_priority_=",
+                "_task_="
+            ],
+            "intelliSenseMode": "${default}"
+        },
+        {
+            "name": "RGB",
+            "includePath": [
+                "c:\\Users\\BaiJiang\\Desktop\\RGB1\\Software\\RGB1\\STC8GLIB",
+                "c:\\Users\\BaiJiang\\Desktop\\RGB1\\Software\\RGB1\\USER\\BSP",
+                "c:\\Users\\BaiJiang\\Desktop\\RGB1\\Software\\RGB1\\USER\\Hardware",
+                "C:\\Keil_v5\\C51\\INC",
+                "c:\\Users\\BaiJiang\\Desktop\\RGB1\\Software\\RGB1"
+            ],
+            "defines": [
+                "__C51__",
+                "__VSCODE_C51__",
+                "reentrant=",
+                "compact=",
+                "small=",
+                "large=",
+                "data=",
+                "idata=",
+                "pdata=",
+                "bdata=",
+                "xdata=",
+                "code=",
+                "bit=char",
+                "sbit=char",
+                "sfr=char",
+                "sfr16=int",
+                "sfr32=int",
+                "interrupt=",
+                "using=",
+                "_at_=",
+                "_priority_=",
+                "_task_="
+            ],
+            "intelliSenseMode": "${default}"
+        },
+        {
+            "name": "RGB1",
+            "includePath": [
+                "c:\\Users\\BaiJiang\\Desktop\\RGB1\\Software\\RGB1\\STC8GLIB",
+                "c:\\Users\\BaiJiang\\Desktop\\RGB1\\Software\\RGB1\\USER\\BSP",
+                "c:\\Users\\BaiJiang\\Desktop\\RGB1\\Software\\RGB1\\USER\\Hardware",
+                "C:\\Keil_v5\\C51\\INC",
+                "c:\\Users\\BaiJiang\\Desktop\\RGB1\\Software\\RGB1"
+            ],
+            "defines": [
+                "__C51__",
+                "__VSCODE_C51__",
+                "reentrant=",
+                "compact=",
+                "small=",
+                "large=",
+                "data=",
+                "idata=",
+                "pdata=",
+                "bdata=",
+                "xdata=",
+                "code=",
+                "bit=char",
+                "sbit=char",
+                "sfr=char",
+                "sfr16=int",
+                "sfr32=int",
+                "interrupt=",
+                "using=",
+                "_at_=",
+                "_priority_=",
+                "_task_="
+            ],
+            "intelliSenseMode": "${default}"
+        }
+    ],
+    "version": 4
+}

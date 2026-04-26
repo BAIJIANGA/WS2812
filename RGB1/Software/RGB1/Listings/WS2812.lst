@@ -1,0 +1,276 @@
+C51 COMPILER V9.60.7.0   WS2812                                                            01/23/2025 15:50:49 PAGE 1   
+
+
+C51 COMPILER V9.60.7.0, COMPILATION OF MODULE WS2812
+OBJECT MODULE PLACED IN .\Objects\WS2812.obj
+COMPILER INVOKED BY: C:\Keil_v5\C51\BIN\C51.EXE USER\BSP\WS2812.c OPTIMIZE(8,SPEED) BROWSE INCDIR(.\STC8GLIB;.\USER\BSP;
+                    -.\USER\Hardware;C:\Keil_v5\C51\INC) DEBUG OBJECTEXTEND PRINT(.\Listings\WS2812.lst) OBJECT(.\Objects\WS2812.obj)
+
+line level    source
+
+   1          #include "USER_BSP.h"
+   2          #include        "STC8G_H_GPIO.h"
+   3          #include "STC8G_H_UART.h"
+   4          #include        "STC8G_H_NVIC.h"
+   5          #include        "STC8G_H_SPI.h"
+   6          #include        "STC8G_H_Delay.h"
+   7          
+   8          Ws2812bCache_TypeDef code Ws2812_RGB_Black = {0,0,0};
+   9          Ws2812bCache_TypeDef code Ws2812_RGB_White = {255,255,255};
+  10          Ws2812bCache_TypeDef code Ws2812_RGB_Red = {255,0,0};
+  11          Ws2812bCache_TypeDef code Ws2812_RGB_Green = {0,255,0};
+  12          Ws2812bCache_TypeDef code Ws2812_RGB_Blue = {0,0,255};
+  13          Ws2812bCache_TypeDef code Ws2812_RGB_Blue1 = {0,0,1};
+  14          u8 RGB_NOW = 8;
+  15          u8 RGB_liangdu = 4;
+  16          //默认最大50
+  17          Ws2812bCache_TypeDef gWs2812bDat1[RGB_MAX_NUM] = {
+  18          //R    G      B
+  19          0, 0, 1,    //0
+  20          0, 1, 0,    //0
+  21          //0, 0, 100,    //0
+  22          //100, 0, 0,    //0
+  23          //0, 100, 0,    //0
+  24          //0, 0, 100,    //0
+  25          };
+  26          
+  27          
+  28          
+  29          void WS2812_Init()
+  30          {
+  31   1              GPIO_InitTypeDef gpio_handler;
+  32   1      //      COMx_InitDefine uart_handler;
+  33   1      
+  34   1              gpio_handler.Mode = GPIO_OUT_PP;
+  35   1              gpio_handler.Pin = GPIO_Pin_4;
+  36   1      
+  37   1              GPIO_Inilize(GPIO_P5,&gpio_handler);
+  38   1          
+  39   1          gpio_handler.Pin = GPIO_Pin_2;
+  40   1      
+  41   1              GPIO_Inilize(GPIO_P3,&gpio_handler);
+  42   1      }
+  43          
+  44          
+  45          void WS2812_UpData_RGB(u8 num,Ws2812bCache_TypeDef Color)
+  46          {
+  47   1          gWs2812bDat1[num].R = Color.R;
+  48   1              gWs2812bDat1[num].G = Color.G;
+  49   1              gWs2812bDat1[num].B = Color.B;
+  50   1      }
+  51          
+  52          void WS2812_Show_RGB()
+  53          {
+  54   1              u8 b = 0;
+C51 COMPILER V9.60.7.0   WS2812                                                            01/23/2025 15:50:49 PAGE 2   
+
+  55   1              u8 a = 0;
+  56   1              P54 = 0;
+  57   1              delay_ms(1);
+  58   1              for(b = 0;b < RGB_NOW;b++)
+  59   1              {
+  60   2                      
+  61   2              for(a = 0;a<8;a++)
+  62   2              {
+  63   3                  if((gWs2812bDat1[b].G&(0x80>>a)) == 0)
+  64   3                  {
+  65   4                      zero();
+  66   4                  }
+  67   3                  else
+  68   3                  {
+  69   4                      one();
+  70   4                  }
+  71   3              }
+  72   2              for(a = 0;a<8;a++)
+  73   2              {
+  74   3                  if((gWs2812bDat1[b].R&(0x80>>a)) == 0)
+  75   3                  {
+  76   4                      zero();
+  77   4                  }
+  78   3                  else
+  79   3                  {
+  80   4                      one();
+  81   4                  }
+  82   3              }
+  83   2              
+  84   2              for(a = 0;a<8;a++)
+  85   2              {
+  86   3                  if((gWs2812bDat1[b].B&(0x80>>a)) == 0)
+  87   3                  {
+  88   4                      zero();
+  89   4                  }
+  90   3                  else
+  91   3                  {
+  92   4                      one();
+  93   4                  }
+  94   3              }       
+  95   2          }
+  96   1      }
+  97          
+  98          void WS2812_Color_wipi(Ws2812bCache_TypeDef Color,u8 wait_ms)
+  99          {
+ 100   1          u8 a = 0;
+ 101   1          for(a = 0;a<RGB_NOW;a++)
+ 102   1          {
+ 103   2              WS2812_UpData_RGB(a,Color);
+ 104   2              WS2812_Show_RGB();
+ 105   2              delay_ms(wait_ms);
+ 106   2          }
+ 107   1      }
+ 108          
+ 109          //RGB全关 全部变暗
+ 110          void WS2812_ALL_OFF()
+ 111          {
+ 112   1          u8 a = 0;
+ 113   1          for(a = 0;a<RGB_NOW;a++)
+ 114   1          {
+ 115   2              WS2812_UpData_RGB(a,Ws2812_RGB_Black);
+ 116   2          }
+C51 COMPILER V9.60.7.0   WS2812                                                            01/23/2025 15:50:49 PAGE 3   
+
+ 117   1          WS2812_Show_RGB();
+ 118   1      }
+ 119          
+ 120          //影院风格的变化
+ 121          void WS2812_TheaterChase(Ws2812bCache_TypeDef Color,u8 wait_ms)
+ 122          {
+ 123   1          u8 a,b,c = 0;
+ 124   1          for(a = 0;a<10;a++)
+ 125   1          {
+ 126   2              for(b = 0;b < 3;b++)
+ 127   2              {
+ 128   3                  for(c = 0;c < RGB_NOW;c+=3)
+ 129   3                  {
+ 130   4                      WS2812_UpData_RGB(b+c,Color);
+ 131   4                  }
+ 132   3                  WS2812_Show_RGB();
+ 133   3                  delay_ms(wait_ms);
+ 134   3                  for(c = 0;c < RGB_NOW;c+=3)
+ 135   3                  {
+ 136   4                      WS2812_UpData_RGB(b+c,Ws2812_RGB_Black);
+ 137   4                  }
+ 138   3              }
+ 139   2          }
+ 140   1      }
+ 141          
+ 142          Ws2812bCache_TypeDef WS2812_Weel(u8 wellpos)
+ 143          {
+ 144   1          Ws2812bCache_TypeDef RGB = {0,0,0};
+ 145   1          wellpos = 255-wellpos;
+ 146   1          if(wellpos < 85)
+ 147   1          {
+ 148   2              RGB.G = (255-wellpos*3)/RGB_liangdu;
+ 149   2              RGB.R = (0)/RGB_liangdu;
+ 150   2              RGB.B = (wellpos*3)/RGB_liangdu;
+ 151   2              return RGB;
+ 152   2          }
+ 153   1          
+ 154   1          if(wellpos < 170)
+ 155   1          {
+ 156   2              wellpos -= 85;
+ 157   2              RGB.G = (0)/RGB_liangdu;
+ 158   2              RGB.R = (wellpos*3)/RGB_liangdu;
+ 159   2              RGB.B = (255-wellpos*3)/RGB_liangdu;
+ 160   2              return RGB;
+ 161   2          }
+ 162   1      
+ 163   1          wellpos -= 170;
+ 164   1          RGB.G = (wellpos*3)/RGB_liangdu;
+ 165   1          RGB.R = (255-wellpos*3)/RGB_liangdu;
+ 166   1          RGB.B = (0)/RGB_liangdu;
+ 167   1          return RGB;
+ 168   1      }
+ 169          
+ 170          //七彩灯珠的实现
+ 171          void WS2812_Rainbow(u8 wait_ms)
+ 172          {
+ 173   1          u8 i,j;
+ 174   1          for(j = 0;j < 256;j++)
+ 175   1          {
+ 176   2              for(i = 0 ;i < RGB_NOW;i++)
+ 177   2              {
+ 178   3                  WS2812_UpData_RGB(i,WS2812_Weel((i+j)&255));
+C51 COMPILER V9.60.7.0   WS2812                                                            01/23/2025 15:50:49 PAGE 4   
+
+ 179   3              }
+ 180   2              WS2812_Show_RGB();
+ 181   2              delay_ms(wait_ms);
+ 182   2          }
+ 183   1          
+ 184   1      }
+ 185          
+ 186          //彩虹循环
+ 187          void WS2812_RainbowCycle(u8 wait_ms)
+ 188          {
+ 189   1      //    u8 i,j;
+ 190   1      //    for(j = 0;j < 256;j++)
+ 191   1      //    {
+ 192   1      //        for(i = 0 ;i < RGB_NOW;i++)
+ 193   1      //        {
+ 194   1      //            WS2812_UpData_RGB(i,WS2812_Weel((i+j)&255));
+ 195   1      //        }
+ 196   1      //        WS2812_Show_RGB();
+ 197   1      //        delay_ms(wait_ms);
+ 198   1      //    }
+ 199   1          static u16 j = 0;
+ 200   1          u8 i = 0;
+ 201   1          
+ 202   1          while(j++ < 256*9)
+ 203   1          {
+ 204   2              for(i = 0;i < RGB_NOW;i++)
+ 205   2              {
+ 206   3                  WS2812_UpData_RGB(i,WS2812_Weel((((i*256/RGB_NOW)+j)&255)));
+ 207   3              }
+ 208   2              WS2812_Show_RGB();
+ 209   2              delay_ms(wait_ms);
+ 210   2          }
+ 211   1          
+ 212   1      }
+ 213          
+ 214          void WS2812_fd(Ws2812bCache_TypeDef Color,u8 wait_ms)
+ 215          {
+ 216   1          u8 a,b = 0;
+ 217   1          Ws2812bCache_TypeDef RGB = {0,0,0};
+ 218   1          RGB = Color;
+ 219   1          for(a = 0;a < 255;a ++)
+ 220   1          {
+ 221   2              RGB.R = ((Color.R*a)/255.0);
+ 222   2              RGB.G = ((Color.G*a)/255.0);
+ 223   2              RGB.B = ((Color.B*a)/255.0);
+ 224   2              for(b = 0;b < RGB_NOW;b++)
+ 225   2              {
+ 226   3                  WS2812_UpData_RGB(b,RGB);
+ 227   3              }
+ 228   2              WS2812_Show_RGB();
+ 229   2              delay_ms(wait_ms);
+ 230   2          }
+ 231   1          
+ 232   1          for(a = 255;a > 0;a--)
+ 233   1          {
+ 234   2              RGB.R = ((Color.R*a)/255);
+ 235   2              RGB.G = ((Color.G*a)/255);
+ 236   2              RGB.B = ((Color.B*a)/255);
+ 237   2              for(b = 0;b < RGB_NOW;b++)
+ 238   2              {
+ 239   3                  WS2812_UpData_RGB(b,RGB);
+ 240   3              }
+C51 COMPILER V9.60.7.0   WS2812                                                            01/23/2025 15:50:49 PAGE 5   
+
+ 241   2              WS2812_Show_RGB();
+ 242   2              delay_ms(wait_ms);
+ 243   2          }
+ 244   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =   1231    ----
+   CONSTANT SIZE    =     24    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =     34      38
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

@@ -1,0 +1,49 @@
+C51 COMPILER V9.60.7.0   DEBUG                                                             01/23/2025 14:14:12 PAGE 1   
+
+
+C51 COMPILER V9.60.7.0, COMPILATION OF MODULE DEBUG
+OBJECT MODULE PLACED IN .\Objects\Debug.obj
+COMPILER INVOKED BY: C:\Keil_v5\C51\BIN\C51.EXE USER\BSP\Debug.c OPTIMIZE(8,SPEED) BROWSE INCDIR(.\STC8GLIB;.\USER\BSP;.
+                    -\USER\Hardware;C:\Keil_v5\C51\INC) DEBUG OBJECTEXTEND PRINT(.\Listings\Debug.lst) OBJECT(.\Objects\Debug.obj)
+
+line level    source
+
+   1          #include "USER_BSP.h"
+   2          #include        "STC8G_H_GPIO.h"
+   3          #include "STC8G_H_UART.h"
+   4          #include        "STC8G_H_NVIC.h"
+   5          
+   6          void Debug_Init()
+   7          {
+   8   1              GPIO_InitTypeDef gpio_handler;
+   9   1              COMx_InitDefine uart_handler;
+  10   1      
+  11   1              gpio_handler.Mode = GPIO_PullUp;
+  12   1              gpio_handler.Pin = GPIO_P0|GPIO_P1;
+  13   1      
+  14   1              GPIO_Inilize(GPIO_P3,&gpio_handler);
+  15   1      
+  16   1              uart_handler.BaudRateDouble = DISABLE;
+  17   1              uart_handler.Morecommunicate = ENABLE;
+  18   1              uart_handler.UART_BaudRate = 115200;
+  19   1              uart_handler.UART_BRT_Use = BRT_Timer1;
+  20   1              uart_handler.UART_Mode = UART_8bit_BRTx;
+  21   1              uart_handler.UART_RxEnable = ENABLE;
+  22   1      
+  23   1      UART_Configuration(UART1,&uart_handler);
+  24   1      NVIC_UART1_Init(ENABLE,Priority_0);
+  25   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =     58    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----      11
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

@@ -1,0 +1,45 @@
+C51 COMPILER V9.60.7.0   MIAN                                                              01/23/2025 17:11:34 PAGE 1   
+
+
+C51 COMPILER V9.60.7.0, COMPILATION OF MODULE MIAN
+OBJECT MODULE PLACED IN .\Objects\mian.obj
+COMPILER INVOKED BY: C:\Keil_v5\C51\BIN\C51.EXE mian.c OPTIMIZE(8,SPEED) BROWSE INCDIR(.\STC8GLIB;.\USER\BSP;.\USER\Hard
+                    -ware;C:\Keil_v5\C51\INC) DEBUG OBJECTEXTEND PRINT(.\Listings\mian.lst) OBJECT(.\Objects\mian.obj)
+
+line level    source
+
+   1          #include "config.h"
+   2          #include "USER_BSP.h"
+   3          #include        "STC8G_H_Delay.h"
+   4          
+   5          void main()
+   6          {
+   7   1          EA = 1;
+   8   1          WS2812_Init();
+   9   1          P54 = 0;
+  10   1              Debug_Init();
+  11   1          delay_ms(10);
+  12   1          WS2812_Show_RGB();
+  13   1          while(1)
+  14   1          {
+  15   2            if(RGB_chang_flag)
+  16   2            {
+  17   3                RGB_chang_flag = 0;
+  18   3                WS2812_Show_RGB();
+  19   3            }
+  20   2          }
+  21   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =     30    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)
